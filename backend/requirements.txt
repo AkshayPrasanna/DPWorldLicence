@@ -13,8 +13,10 @@ fastapi==0.165.1
 google-auth==2.63.3
 google-genai==3.7.0
 h11==0.16.0
+httpcore==1.0.9
 httpcore2==2.18.0
 httptools==0.9.0
+httpx==0.29.0
 httpx2==2.18.0
 idna==3.21
 opentelemetry-api==1.46.1
