@@ -1,0 +1,27 @@
+# Render Blueprint: one click deploys the whole app (API + built UI) from the root Dockerfile.
+# In Render: New > Blueprint > pick this repo. You will be asked for GEMINI_API_KEY (never stored here).
+#
+# Free plan notes: there is no persistent disk, so saved licences and uploaded images are lost
+# whenever the service restarts or redeploys, and the service sleeps when idle (the first request
+# after a sleep is slow). For durable data use a paid plan and add a `disk` mounted at /data.
+services:
+  - type: web
+    name: licence-reader
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      # The image listens on 8000; Render defaults to 10000 unless told otherwise.
+      - key: PORT
+        value: "8000"
+      - key: COOKIE_SECURE # Render serves HTTPS, so mark the session cookie Secure
+        value: "true"
+      # google-genai 3.x defaults to an HTTP library whose timeout errors the app does not
+      # recognise (they would not be retried). This makes the SDK use the one it does.
+      - key: GOOGLE_GENAI_HTTP_CLIENT
+        value: httpx
+      - key: GEMINI_API_KEY
+        sync: false # Render asks for this value when the Blueprint is created
