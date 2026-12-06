@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* Dark mode is a class on <html> (set before paint by /theme-init.js, toggled by the app). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Every colour in the UI is one of these names, so a theme is just a second set of
+ * values. Light is the default; .dark overrides it. Status colours come as a trio: a soft
+ * background, readable text, and a border, tuned separately for each theme to keep contrast up.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --surface-2: #eef0f5;
+  --line: #e2e6ee;
+  --line-strong: #c9d0dd;
+  --fg: #0f1729;
+  --muted: #566176;
+  --subtle: #8a93a6;
+
+  --primary: #2f5bea;
+  --primary-hover: #2449c9;
+  --primary-fg: #ffffff;
+  --primary-soft: #eaf0ff;
+  --primary-text: #2449c9;
+
+  --success-soft: #e6f6ed;
+  --success-text: #11663a;
+  --success-line: #b7e3c9;
+  --warn-soft: #fff3da;
+  --warn-text: #8a5100;
+  --warn-line: #f3d79a;
+  --danger: #d6342a;
+  --danger-hover: #b42a21;
+  --danger-soft: #fdeceb;
+  --danger-text: #b3261e;
+  --danger-line: #f4c2be;
+  --info-soft: #e5f3fa;
+  --info-text: #0b6690;
+  --info-line: #b6dbee;
+  --neutral-soft: #eceff4;
+  --neutral-text: #4b566b;
+  --neutral-line: #d6dce7;
+
+  --overlay: rgb(15 23 42 / 0.45);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.04);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0b0f18;
+  --surface: #121927;
+  --surface-2: #1a2336;
+  --line: #243049;
+  --line-strong: #35425f;
+  --fg: #e7ebf3;
+  --muted: #9aa6bc;
+  --subtle: #6b7891;
+
+  --primary: #5b8cff;
+  --primary-hover: #7aa2ff;
+  --primary-fg: #08101f;
+  --primary-soft: #15233f;
+  --primary-text: #8db3ff;
+
+  --success-soft: #11291d;
+  --success-text: #62d28d;
+  --success-line: #1f4a33;
+  --warn-soft: #2d2410;
+  --warn-text: #f0be5e;
+  --warn-line: #5a4416;
+  --danger: #e5484d;
+  --danger-hover: #f06a6f;
+  --danger-soft: #2e1618;
+  --danger-text: #ff8e86;
+  --danger-line: #5e2a2c;
+  --info-soft: #102632;
+  --info-text: #6fc5ec;
+  --info-line: #1f4558;
+  --neutral-soft: #1c2433;
+  --neutral-text: #aab5ca;
+  --neutral-line: #2d374b;
+
+  --overlay: rgb(0 0 0 / 0.62);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/* Expose the tokens as Tailwind colours: bg-surface, text-muted, border-line, ... `inline` keeps
+   them pointing at the CSS variables, so they change with the theme at runtime. */
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+  --color-success-line: var(--success-line);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-text: var(--warn-text);
+  --color-warn-line: var(--warn-line);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
+  --color-danger-line: var(--danger-line);
+  --color-info-soft: var(--info-soft);
+  --color-info-text: var(--info-text);
+  --color-info-line: var(--info-line);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-neutral-text: var(--neutral-text);
+  --color-neutral-line: var(--neutral-line);
+  --color-overlay: var(--overlay);
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  html {
+    font-feature-settings: "cv11", "ss03"; /* Inter: single-storey a, cleaner digits */
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--primary-text);
+  }
+}

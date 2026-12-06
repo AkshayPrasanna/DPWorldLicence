@@ -1,0 +1,68 @@
+{
+  "file": "sample2_delhi.png",
+  "note": "Hand-labelled from the image. null means 'not printed on the card' (the model must leave it empty). Dates are ISO; everything else is as printed. No per-class dates are printed on this card, and no Restrictions line.",
+  "fields": {
+    "full_name": "PRIYA SHARMA",
+    "guardian_name": "RAJESH SHARMA",
+    "licence_number": "DL-0420110005678",
+    "date_of_birth": "1992-03-25",
+    "date_of_issue": "2018-04-10",
+    "date_of_expiry": "2038-04-09",
+    "address": "H No. 18, Pocket B-3, Mayur Vihar Phase 1, New Delhi - 110091",
+    "issuing_authority": "Transport Department, Delhi",
+    "blood_group": "A+",
+    "restrictions": null
+  },
+  "vehicle_classes": [
+    {"code": "LMV", "issue_date": null, "valid_till": null, "note": "NT"},
+    {"code": "MCWG", "issue_date": null, "valid_till": null, "note": "NT"}
+  ],
+  "qa": [
+    {
+      "question": "What is the licence expiry date?",
+      "expect_found": true,
+      "expect": [["09-04-2038", "9 April 2038", "April 9, 2038", "2038-04-09", "09/04/2038"]]
+    },
+    {
+      "question": "What vehicles is this person authorised to drive?",
+      "expect_found": true,
+      "expect": [["LMV"], ["MCWG"]]
+    },
+    {
+      "question": "What is the licence number?",
+      "expect_found": true,
+      "expect": [["DL-0420110005678", "DL0420110005678"]]
+    },
+    {
+      "question": "What is the holder's date of birth?",
+      "expect_found": true,
+      "expect": [["25-03-1992", "25 March 1992", "March 25, 1992", "1992-03-25", "25/03/1992"]]
+    },
+    {
+      "question": "What is the blood group?",
+      "expect_found": true,
+      "expect": [["A+", "A positive"]]
+    },
+    {
+      "question": "Which authority issued it?",
+      "expect_found": true,
+      "expect": [["Transport Department"], ["Delhi"]]
+    },
+    {
+      "question": "What restrictions apply to this licence?",
+      "expect_found": false
+    },
+    {
+      "question": "What is the holder's nationality?",
+      "expect_found": false
+    },
+    {
+      "question": "What is the holder's email address?",
+      "expect_found": false
+    },
+    {
+      "question": "What is the holder's eye colour?",
+      "expect_found": false
+    }
+  ]
+}

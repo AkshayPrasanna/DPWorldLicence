@@ -1,0 +1,68 @@
+{
+  "file": "sample1_maharashtra.png",
+  "note": "Hand-labelled from the image. null means 'not printed on the card' (the model must leave it empty). Dates are ISO; everything else is as printed.",
+  "fields": {
+    "full_name": "ROHAN ANIL DESHMUKH",
+    "guardian_name": "ANIL VASANT DESHMUKH",
+    "licence_number": "MH12 20190001234",
+    "date_of_birth": "1990-08-12",
+    "date_of_issue": "2019-06-16",
+    "date_of_expiry": "2034-06-15",
+    "address": "Flat No. 302, Sai Residency, Plot No. 12, Karve Nagar, Pune - 411052, Maharashtra",
+    "issuing_authority": "RTO, Pune",
+    "blood_group": "O+",
+    "restrictions": "None"
+  },
+  "vehicle_classes": [
+    {"code": "LMV", "issue_date": "2019-06-16", "valid_till": "2034-06-15", "note": null},
+    {"code": "MCWG", "issue_date": "2019-06-16", "valid_till": "2034-06-15", "note": null}
+  ],
+  "qa": [
+    {
+      "question": "What is the licence expiry date?",
+      "expect_found": true,
+      "expect": [["15-06-2034", "15 June 2034", "June 15, 2034", "2034-06-15", "15/06/2034"]]
+    },
+    {
+      "question": "What vehicles is this person authorised to drive?",
+      "expect_found": true,
+      "expect": [["LMV"], ["MCWG"]]
+    },
+    {
+      "question": "What is the licence number?",
+      "expect_found": true,
+      "expect": [["MH12 20190001234"]]
+    },
+    {
+      "question": "When was the licence issued?",
+      "expect_found": true,
+      "expect": [["16-06-2019", "16 June 2019", "June 16, 2019", "2019-06-16", "16/06/2019"]]
+    },
+    {
+      "question": "Which authority issued it?",
+      "expect_found": true,
+      "expect": [["RTO"], ["Pune"]]
+    },
+    {
+      "question": "What is the holder's father's name?",
+      "expect_found": true,
+      "expect": [["Anil Vasant Deshmukh"]]
+    },
+    {
+      "question": "What is the holder's nationality?",
+      "expect_found": false
+    },
+    {
+      "question": "What is the holder's phone number?",
+      "expect_found": false
+    },
+    {
+      "question": "What is the holder's height?",
+      "expect_found": false
+    },
+    {
+      "question": "Is the holder an organ donor?",
+      "expect_found": false
+    }
+  ]
+}
